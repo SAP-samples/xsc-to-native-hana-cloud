@@ -266,9 +266,9 @@ Once the project is created, there are some adjustments we need to make manually
 
 For HCO_DEMOCONTENT migrated from LT_NEO to HANA Native, most post-migration changes can now be automated using the provided script:
 
-**Script**: Download [`postMigChanges-HanaNative.js`](postMigChanges-HanaNative.js) and paste it onto the root of the target folder.
+**Script**: Copy [`postMigChanges-HanaNative.js`](postMigChanges-HanaNative.js) from this repository and paste it onto the root of the target folder.
 
-Download this file and paste it onto the root of the target folder.
+Copy this file from the repository and paste it onto the root of the target folder.
 
 **Usage**:
 ```bash

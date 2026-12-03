@@ -56,10 +56,26 @@ function logSection(title) {
   log(`${'='.repeat(60)}`, colors.cyan);
 }
 
+// Guard against symlink traversal: resolve real path and verify it stays within ROOT_DIR
+function isWithinRoot(itemPath) {
+  try {
+    const resolved = fs.realpathSync(itemPath);
+    const rootResolved = fs.realpathSync(ROOT_DIR);
+    return resolved.startsWith(rootResolved + path.sep) || resolved === rootResolved;
+  } catch {
+    // realpathSync throws if path does not exist; treat as safe (existsSync will handle it)
+    return true;
+  }
+}
+
 // Helper to safely delete files or directories
 function safeDelete(itemPath, isDirectory = false) {
   try {
     if (fs.existsSync(itemPath)) {
+      if (!isWithinRoot(itemPath)) {
+        logError(`Refusing to delete ${path.relative(ROOT_DIR, itemPath)}: resolves outside project root (possible symlink traversal)`);
+        return false;
+      }
       if (isDirectory) {
         fs.rmSync(itemPath, { recursive: true, force: true });
       } else {
